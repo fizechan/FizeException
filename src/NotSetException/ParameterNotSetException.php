@@ -35,13 +35,18 @@ class ParameterNotSetException extends NotSetException
      * @param int            $code      错误码
      * @param Throwable|null $previous  前置错误
      */
-    public function __construct($parameter, $method = null, $class = null, string $message = null, int $code = 0, Throwable $previous = null)
+    public function __construct(string $parameter, string $method, string $class = '', ?string $message = null, int $code = 0, ?Throwable $previous = null)
     {
         $this->parameter = $parameter;
         $this->method = $method;
         $this->class = $class;
         if (is_null($message)) {
-            $message = "ParameterNotSet: `$parameter` for class `$class` in method `$method`";
+            if ($class) {
+                $message = "ParameterNotSet: `{$parameter}` for class `{$class}` in method `{$method}`";
+            } else {
+                $message = "ParameterNotSet: `{$parameter}` for function `{$method}`";
+            }
+
         }
         parent::__construct($message, $code, $previous);
     }

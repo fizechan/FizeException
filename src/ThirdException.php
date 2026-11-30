@@ -21,7 +21,7 @@ class ThirdException extends RuntimeException
      * @param int            $code     错误码
      * @param Throwable|null $previous 前置错误
      */
-    public function __construct($thirdId, $message = "", $code = 0, Throwable $previous = null)
+    public function __construct($thirdId, $message = "", $code = 0, ?Throwable $previous = null)
     {
         $this->thirdId = $thirdId;
         parent::__construct($message, $code, $previous);

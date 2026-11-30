@@ -22,7 +22,7 @@ class NotFoundException extends RuntimeException
      * @param int            $code     错误码
      * @param Throwable|null $previous 前置错误
      */
-    public function __construct($path, string $message = "", int $code = 0, Throwable $previous = null)
+    public function __construct($path, string $message = "", int $code = 0, ?Throwable $previous = null)
     {
         $this->path = $path;
         parent::__construct($message, $code, $previous);

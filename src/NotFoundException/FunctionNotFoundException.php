@@ -19,7 +19,7 @@ class FunctionNotFoundException extends NotFoundException
      * 初始化
      * @param string $function 函数名
      */
-    public function __construct($function, string $message = null, int $code = 0, Throwable $previous = null)
+    public function __construct($function, ?string $message = null, int $code = 0, ?Throwable $previous = null)
     {
         $this->function = $function;
         if (is_null($message)) {

@@ -26,7 +26,7 @@ class MethodNotFoundException extends NotFoundException
      * @param string $class  类完全限定名
      * @param string $method 方法名
      */
-    public function __construct($class, $method, string $message = null, int $code = 0, Throwable $previous = null)
+    public function __construct($class, $method, ?string $message = null, int $code = 0, ?Throwable $previous = null)
     {
         $this->class = $class;
         $this->method = $method;

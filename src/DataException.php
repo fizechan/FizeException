@@ -21,7 +21,7 @@ class DataException extends RuntimeException
      * @param int            $code    错误码
      * @param Throwable|null $previous 前置异常
      */
-    public function __construct(array $data, $message = "", $code = 0, Throwable $previous = null)
+    public function __construct(array $data, $message = "", $code = 0, ?Throwable $previous = null)
     {
         $this->data = $data;
         parent::__construct($message, $code, $previous);

@@ -29,7 +29,7 @@ class DatabaseSQLException extends DatabaseException
      * @param int            $code     错误码
      * @param Throwable|null $previous 前置错误
      */
-    public function __construct(string $sql = '', array $bind = null, string $message = "", int $code = 0, Throwable $previous = null)
+    public function __construct(string $sql = '', ?array $bind = null, string $message = "", int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
         $this->sql = $sql;
